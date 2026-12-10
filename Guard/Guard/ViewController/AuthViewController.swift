@@ -6,6 +6,7 @@
 //
 
 @objc open class AuthViewController: UIViewController {
+    @IBOutlet private weak var loginContentView: UIView?
     
 //    public var authFlow: AuthFlow? = AuthFlow()
     
@@ -67,21 +68,22 @@
             if let logo: AppLogo = Util.findView(self.view, viewClass: AppLogo.self),
                let title: AppName = Util.findView(self.view, viewClass: AppName.self) {
                 if let mode = self.authFlow?.UIConfig?.contentMode, mode != .left{
-                    self.view.constraints.forEach({ constraint in
+                    let container: UIView = self.loginContentView ?? self.view
+                    container.constraints.forEach({ constraint in
                         if (constraint.firstAttribute == .leading && constraint.firstItem as? UIView == logo) {
-                            self.view.removeConstraint(constraint)
+                            container.removeConstraint(constraint)
                         }
                         if (constraint.firstAttribute == .leading && constraint.firstItem as? UIView == title) {
-                            self.view.removeConstraint(constraint)
+                            container.removeConstraint(constraint)
                         }
                     })
                     if mode == .center {
-                        logo.centerXAnchor.constraint(equalTo: self.view.centerXAnchor).isActive = true
-                        title.centerXAnchor.constraint(equalTo: self.view.centerXAnchor).isActive = true
+                        logo.centerXAnchor.constraint(equalTo: container.centerXAnchor).isActive = true
+                        title.centerXAnchor.constraint(equalTo: container.centerXAnchor).isActive = true
                         title.textAlign = 1
                     } else if mode == .right {
-                        logo.rightAnchor.constraint(equalTo: self.view.rightAnchor, constant: -24).isActive = true
-                        title.rightAnchor.constraint(equalTo: self.view.rightAnchor, constant: -30).isActive = true
+                        logo.rightAnchor.constraint(equalTo: container.rightAnchor, constant: -24).isActive = true
+                        title.rightAnchor.constraint(equalTo: container.rightAnchor, constant: -30).isActive = true
                         title.textAlign = 2
                     }
                 }

@@ -49,11 +49,12 @@ open class TextFieldLayout: BaseInput, UITextFieldDelegate {
     }
     
     open override func layoutSubviews() {
+        let itemWidth: CGFloat = bounds.height / 3
+        paddingView.frame = CGRect(x: 0, y: 0, width: itemWidth + 20, height: bounds.height)
+        imageView.frame = CGRect(x: 12, y: (bounds.height - itemWidth) / 2, width: itemWidth, height: itemWidth)
         super.layoutSubviews()
+
         border.frame = CGRect(x: -2, y: -2, width: frame.width + 4, height: frame.height + 4)
-        let itemWidth: CGFloat = frame.height/3
-        paddingView.frame = CGRect(x: 0, y: 0, width: itemWidth + 20, height: frame.height)
-        imageView.frame = CGRect(x: 12, y: (frame.height - itemWidth)/2, width: itemWidth, height: itemWidth)
         border.setNeedsDisplay()
         
         tintClearImage()
